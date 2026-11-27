@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallenturnier- Spielplan</title>
+
+    <link rel="icon" href="./assets/icons/psc_trainer_icon.png">
+    <link rel="stylesheet" href="./styles/responsive.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Hallenturnier</h1>
+            <p>03.01.2027 &nbsp;|&nbsp; 16:30 – 19:30 Uhr</p>
+        </header>
+        <div class="pscTitleContainer">
+            <div class="pscLogoBox">
+                <img class="pscLogo" src="./assets/img/psc_logo.png" alt="PSC Logo">
+            </div>
+            <div class="pscTitleText">
+                <span>Pulheimer SC</span>
+                <p>U12 2</p>
+            </div>
+            <img src="./assets/icons/psc_trainer_icon.png" alt="">
+        </div>
+        <!-- Teamnamen bearbeiten -->
+        <section class="teams-panel">
+            <div class="panel-title">
+                <span>Teilnehmende Teams</span>
+                <button type="button" class="btn-reset" id="reset-btn">Ergebnisse zurücksetzen</button>
+            </div>
+            <div class="team-inputs">
+                <div>
+                    <div class="team-input-group">
+                        <label for="team-0">Team A</label>
+                        <input type="text" id="team-0" data-index="0" value="Team A">
+                    </div>
+                    <div class="team-input-group">
+                        <label for="team-1">Team B</label>
+                        <input type="text" id="team-1" data-index="1" value="Team B">
+                    </div>
+                </div>
+                <div>
+                    <div class="team-input-group">
+                        <label for="team-2">Team C</label>
+                        <input type="text" id="team-2" data-index="2" value="Team C">
+                    </div>
+                    <div class="team-input-group">
+                        <label for="team-3">Team D</label>
+                        <input type="text" id="team-3" data-index="3" value="Team D">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-grid">
+            <!-- Linke Spalte: Zeitplan -->
+            <section class="card">
+                <div class="section-heading">
+                    <img src="./assets/icons/ball_icon.png" alt="Ball Icon">
+                    <p>Vorrunde</p> <span class="sub">15 Min. Spielzeit · 3 Min. Pause</span>
+                </div>
+
+                <div class="schedule-list" id="schedule-container"></div>
+
+                <div class="section-heading finals-heading">
+                    🏆 Finalrunde
+                </div>
+
+                <div class="schedule-list" id="finals-container"></div>
+            </section>
+
+            <!-- Rechte Spalte: Live-Tabelle -->
+            <section class="card">
+                <div class="section-heading">
+                    <img src="./assets/icons/ranking_icon.png" alt="Ranking Icon">
+                    <p>Live-Tabelle</p>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Team</th>
+                            <th>Sp</th>
+                            <th>Tore</th>
+                            <th>Diff</th>
+                            <th>Pkt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standings-body"></tbody>
+                </table>
+                <div class="legend">
+                    • Platz 1 &amp; 2 ziehen ins <strong>Finale (18:53 Uhr)</strong> ein.<br>
+                    • Platz 3 &amp; 4 spielen um <strong>Platz 3 (18:35 Uhr)</strong>.<br>
+                    • Wertung: Sieg = 3 Pkt. / Remis = 1 Pkt. <br>
+                    • Gleicher Punktestand = Direktvergleich.
+                </div>
+            </section>
+            <section>
+                <img src="./img/psc_logo.png" alt="">
+            </section>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
