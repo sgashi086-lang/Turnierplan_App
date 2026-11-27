@@ -1,7 +1,11 @@
-/* --- VIEW-MODUS (Für Zuschauer & Trainer) --- */
-body.viewMode .teams-panel,
+/* --- VIEW-MODUS --- */
 body.viewMode .btn-reset {
   display: none;
+}
+
+body.viewMode .team-input-group input {
+  pointer-events: none;
+  border-color: rgba(16, 185, 129, 0.25);
 }
 
 body.viewMode .scoreInputs input {

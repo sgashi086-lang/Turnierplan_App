@@ -1,4 +1,4 @@
-const ADMIN_PASSWORT = "turnier2026"; // <-- Dein Wunsch-Passwort
+const ADMIN_PASSWORT = "turnier2026";
 
 const urlParams = new URLSearchParams(window.location.search);
 const isAdminUrl = urlParams.get("admin") === "1";
@@ -10,26 +10,25 @@ const pwError = document.getElementById("pwError");
 
 function enableAdminMode() {
   document.body.classList.remove("viewMode");
-  loginOverlay.style.display = "none";
-  document.querySelectorAll("input").forEach(inp => inp.disabled = false);
+  if (loginOverlay) loginOverlay.style.display = "none";
+  document.querySelectorAll("input").forEach((inp) => (inp.disabled = false));
 }
 
-function lockInputsForViewers() {
-  document.querySelectorAll(".scoreInputs input").forEach(inp => inp.disabled = true);
-}
+window.lockInputsForViewers = function () {
+  if (document.body.classList.contains("viewMode")) {
+    document
+      .querySelectorAll(".scoreInputs input, .team-input-group input")
+      .forEach((inp) => (inp.disabled = true));
+  }
+};
 
-// 1. Prüfen, ob schon in dieser Sitzung eingeloggt
 if (sessionStorage.getItem("isAdmin") === "true") {
   enableAdminMode();
-} 
-// 2. Falls ?admin=1 aufgerufen wurde -> Passwortfenster zeigen
-else if (isAdminUrl) {
+} else if (isAdminUrl && loginOverlay) {
   loginOverlay.style.display = "flex";
   pwInput.focus();
-} 
-// 3. Normale Besucher -> Eingabefelder komplett sperren
-else {
-  lockInputsForViewers();
+} else {
+  window.lockInputsForViewers();
 }
 
 function checkPassword() {
@@ -43,7 +42,9 @@ function checkPassword() {
   }
 }
 
-pwBtn.addEventListener("click", checkPassword);
-pwInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") checkPassword();
-});
+if (pwBtn && pwInput) {
+  pwBtn.addEventListener("click", checkPassword);
+  pwInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") checkPassword();
+  });
+}

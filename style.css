@@ -301,6 +301,9 @@ header p {
 .scoreInputs input {
     width: 42px;
     height: 34px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
     text-align: center;
     background: #0b1620;
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -309,6 +312,15 @@ header p {
     font-size: 1rem;
     font-weight: 700;
     outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Chrome, Safari, Edge, Opera: Pfeile ausblenden */
+.scoreInputs input::-webkit-outer-spin-button,
+.scoreInputs input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .scoreInputs input:focus {

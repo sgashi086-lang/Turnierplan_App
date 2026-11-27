@@ -163,8 +163,10 @@ function renderTableAndFinals() {
     <div class="event-row">
       <div class="time-badge">18:35</div>
       <div class="match-info">
-        <div class="teamsBox">
-          <span>${p3}</span> vs. <span>${p4}</span>
+        <div class="teamContainer">
+          <div class="teamsBox">
+            <span>${p3}</span> <p>vs</p> <span>${p4}</span>
+          </div>
         </div>
         <div class="scoreInputs">
           <input type="number" min="0" value="${state.finals.thirdHome}" placeholder="-"
@@ -180,8 +182,10 @@ function renderTableAndFinals() {
     <div class="event-row final-row">
       <div class="time-badge">18:53</div>
       <div class="match-info">
-        <div class="teamsBox">
-          <span>${p1}</span> vs. <span>${p2}</span>
+        <div class="teamContainer">
+          <div class="teamsBox">
+            <span>${p1}</span> <p>vs</p> <span>${p2}</span>
+          </div>
         </div>
         <div class="scoreInputs">
           <input type="number" min="0" value="${state.finals.finalHome}" placeholder="-"
@@ -207,6 +211,10 @@ function renderAll() {
   });
   renderSchedule();
   renderTableAndFinals();
+
+  if (typeof window.lockInputsForViewers === 'function') {
+    window.lockInputsForViewers();
+  }
 }
 
 function escapeHtml(str) {
@@ -253,6 +261,14 @@ function setupEventListeners() {
     if (confirm('Alle eingetragenen Ergebnisse wirklich löschen?')) {
       state = structuredClone(defaultState);
       saveState();
+      renderAll();
+    }
+  });
+
+  // Live-Sync zwischen Admin-Tab und Zuschauer-Tab
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY && event.newValue) {
+      state = JSON.parse(event.newValue);
       renderAll();
     }
   });
