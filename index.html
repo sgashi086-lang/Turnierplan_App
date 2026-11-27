@@ -11,7 +11,16 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+<body class="viewMode">
+    <div id="loginOverlay" style="display: none;">
+        <div class="loginBox">
+            <h2>Turnierleitung</h2>
+            <p>Bitte Passwort eingeben, um Ergebnisse einzutragen:</p>
+            <input type="password" id="pwInput" placeholder="Passwort..." />
+            <button id="pwBtn">Freischalten</button>
+            <span id="pwError">Falsches Passwort!</span>
+        </div>
+    </div>
 
     <div class="container">
         <header>

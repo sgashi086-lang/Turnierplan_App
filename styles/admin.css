@@ -1,0 +1,82 @@
+/* --- VIEW-MODUS (Für Zuschauer & Trainer) --- */
+body.viewMode .teams-panel,
+body.viewMode .btn-reset {
+  display: none;
+}
+
+body.viewMode .scoreInputs input {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+  color: var(--text-main);
+  width: 28px;
+}
+
+/* --- PASSWORT-OVERLAY (Nur bei ?admin=1) --- */
+#loginOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 19, 28, 0.96);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loginBox {
+  background: var(--card-bg);
+  border: 2px solid var(--border-green);
+  border-radius: 16px;
+  padding: 28px 24px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.loginBox h2 {
+  color: var(--accent-green);
+  text-transform: uppercase;
+  font-size: 1.3rem;
+}
+
+.loginBox p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.loginBox input {
+  background: var(--row-bg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+}
+
+.loginBox input:focus {
+  border-color: var(--accent-green);
+}
+
+.loginBox button {
+  background: var(--accent-green);
+  color: #09131c;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#pwError {
+  color: #fca5a5;
+  font-size: 0.85rem;
+  display: none;
+}
