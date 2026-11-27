@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'hallenturnier_2027_4teams';
+const DB_URL = 'https://hallenturnier2027-default-rtdb.firebaseio.com/turnier.json';
 
 const defaultState = {
   teams: ['Team A', 'Team B', 'Team C', 'Team D'],
@@ -29,9 +30,46 @@ function loadState() {
   }
 }
 
+let saveTimeout = null;
+
 function saveState() {
+  // Lokal sofort speichern (damit bei Reload nichts weg ist)
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+  // Server-Upload verzögern, bis 500ms nicht mehr getippt wurde
+  if (!document.body.classList.contains('viewMode')) {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+      fetch(DB_URL, {
+        method: 'PUT',
+        body: JSON.stringify(state)
+      }).catch((err) => console.error('Firebase-Speicherfehler:', err));
+    }, 500);
+  }
 }
+
+async function fetchFromServer() {
+  if (!document.body.classList.contains('viewMode')) return;
+
+  // Nicht überschreiben, falls gerade aktiv in ein Feld getippt wird
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+    return;
+  }
+
+  try {
+    const res = await fetch(DB_URL);
+    const serverState = await res.json();
+
+    if (serverState && JSON.stringify(serverState) !== JSON.stringify(state)) {
+      state = serverState;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+  } catch (err) {
+    console.error('Firebase-Ladefehler:', err);
+  }
+}
+
 
 function sanitizeGoals(value) {
   if (value === '') return '';
@@ -73,11 +111,39 @@ function calculateStandings() {
   });
 
   return stats.sort((a, b) => {
+    // 1. Punkte
     if (b.pts !== a.pts) return b.pts - a.pts;
+
+    // 2. Direktvergleich (nur wenn genau diese 2 Teams dieselbe Punktzahl haben)
+    const tiedTeamsCount = stats.filter((t) => t.pts === a.pts).length;
+    if (tiedTeamsCount === 2) {
+      const directMatch = state.matches.find(
+        (m) =>
+          m.homeGoals !== '' &&
+          m.awayGoals !== '' &&
+          ((m.home === a.index && m.away === b.index) ||
+            (m.home === b.index && m.away === a.index))
+      );
+
+      if (directMatch) {
+        const hg = Number(directMatch.homeGoals);
+        const ag = Number(directMatch.awayGoals);
+        if (hg !== ag) {
+          const winnerIndex = hg > ag ? directMatch.home : directMatch.away;
+          return winnerIndex === a.index ? -1 : 1;
+        }
+      }
+    }
+
+    // 3. Tordifferenz
     const diffA = a.gf - a.ga;
     const diffB = b.gf - b.ga;
     if (diffB !== diffA) return diffB - diffA;
+
+    // 4. Mehr geschossene Tore
     if (b.gf !== a.gf) return b.gf - a.gf;
+
+    // 5. Fallback: Ursprüngliche Reihenfolge
     return a.index - b.index;
   });
 }
@@ -207,15 +273,24 @@ function renderTableAndFinals() {
 function renderAll() {
   state.teams.forEach((name, idx) => {
     const input = document.getElementById(`team-${idx}`);
-    if (input) input.value = name;
+    if (input && document.activeElement !== input) {
+      input.value = name;
+    }
   });
-  renderSchedule();
-  renderTableAndFinals();
+
+  if (!document.activeElement || !document.activeElement.matches('input[data-match]')) {
+    renderSchedule();
+  }
+
+  if (!document.activeElement || !document.activeElement.matches('input[data-final]')) {
+    renderTableAndFinals();
+  }
 
   if (typeof window.lockInputsForViewers === 'function') {
     window.lockInputsForViewers();
   }
 }
+
 
 function escapeHtml(str) {
   const div = document.createElement('div');
@@ -229,7 +304,7 @@ function setupEventListeners() {
     input.addEventListener('input', (e) => {
       const index = Number(e.target.dataset.index);
       const fallback = `Team ${String.fromCharCode(65 + index)}`;
-      state.teams[index] = e.target.value.trim() || fallback;
+      state.teams[index] = e.target.value || fallback;
       saveState();
       renderSchedule();
       renderTableAndFinals();
@@ -274,7 +349,14 @@ function setupEventListeners() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   setupEventListeners();
   renderAll();
+
+  // Nur vom Server laden, wenn wir im Zuschauer-Modus sind!
+  if (document.body.classList.contains('viewMode')) {
+    await fetchFromServer();
+    setInterval(fetchFromServer, 3000);
+  }
 });
+

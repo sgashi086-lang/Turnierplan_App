@@ -1,4 +1,4 @@
-const ADMIN_PASSWORT = "turnier2026";
+const ADMIN_PASSWORT = "turnier2027"; // <-- Dein Wunsch-Passwort
 
 const urlParams = new URLSearchParams(window.location.search);
 const isAdminUrl = urlParams.get("admin") === "1";
@@ -34,6 +34,7 @@ if (sessionStorage.getItem("isAdmin") === "true") {
 function checkPassword() {
   if (pwInput.value === ADMIN_PASSWORT) {
     sessionStorage.setItem("isAdmin", "true");
+    sessionStorage.setItem("adminPw", pwInput.value); // Für den Server-Abgleich merken
     enableAdminMode();
   } else {
     pwError.style.display = "block";
