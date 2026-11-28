@@ -218,6 +218,7 @@ header p {
 
 .event-row {
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 12px;
     background: var(--row-bg);
@@ -276,10 +277,23 @@ header p {
 
 .teamsBox {
     width: 100%;
-    max-width: 200px;
+    max-width: 300px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+
+    /* background-color: red; */
+}
+
+.teamsBox span {
     display: flex;
     justify-content: space-between;
-    font-size: 16px;
+}
+
+.teamsBox p {
+    color: rgba(128, 128, 128, 0.872);
 }
 
 .match-label {
