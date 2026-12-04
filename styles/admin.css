@@ -1,7 +1,9 @@
 /* --- VIEW-MODUS --- */
-body.viewMode .btn-reset {
+body.viewMode .btn-reset,
+body.viewMode .btn-settings {
   display: none;
 }
+
 
 body.viewMode .team-input-group input {
   pointer-events: none;

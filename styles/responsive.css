@@ -4,6 +4,24 @@
     justify-content: center;
     align-items: center;
   }
+
+  #cfg-tiebreaker {
+    font-size: 13px !important;
+    padding: 8px 28px 8px 10px !important;
+    /* Platz rechts für den Pfeil lassen */
+  }
+
+.settings-grid-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-footer button {
+  justify-self: center !important;
+  font-size: 16px;
+}
+
 }
 
 @media (max-width: 450px) {
@@ -23,5 +41,10 @@
 
   .scoreInputs span {
     transform: rotate(90deg);
+  }
+
+  #cfg-tiebreaker {
+    font-size: 11px !important;
+    padding: 8px 8px 8px 8px !important;
   }
 }

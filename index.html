@@ -23,10 +23,139 @@
         </div>
     </div>
 
+    <div id="settingsModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>⚙️ Turnier-Einstellungen</h2>
+                <button type="button" id="closeSettingsBtn" class="btn-close-modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="settings-grid">
+                    <div class="setting-field full-width">
+                        <label for="cfg-name">Turniername</label>
+                        <input type="text" id="cfg-name">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-date">Datum</label>
+                        <input type="text" id="cfg-date" placeholder="03.01.2027">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-header-time">Zeitraum im Header (von - bis)</label>
+                        <input type="text" id="cfg-header-time" placeholder="16:30 - 19:30">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-team-count">Anzahl Teams (min. 3)</label>
+                        <input type="number" id="cfg-team-count" min="3" max="32">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-mode">Turniermodus</label>
+                        <select id="cfg-mode">
+                            <option value="round_robin">Jeder gegen jeden</option>
+                            <option value="groups">Gruppenphase</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-open-time">Startzeit: Turniereröffnung</label>
+                        <input type="time" id="cfg-open-time">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-first-match">Startzeit: Erstes Spiel</label>
+                        <input type="time" id="cfg-first-match">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-match-duration">Spielzeit (Min.)</label>
+                        <input type="number" id="cfg-match-duration" min="1">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-break-between">Wechselpause (Min.)</label>
+                        <input type="number" id="cfg-break-between" min="0">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-eval-pause">Auswertungspause (Min.)</label>
+                        <input type="number" id="cfg-eval-pause" min="0">
+                    </div>
+
+                    <div class="setting-field">
+                        <label for="cfg-ceremony-time">Startzeit: Siegerehrung</label>
+                        <input type="time" id="cfg-ceremony-time">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Finalrunde</h3>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="cfg-ko-final" checked disabled>
+                            <span>Finale</span>
+                        </label>
+                        <label class="checkbox-item" id="wrap-ko-third">
+                            <input type="checkbox" id="cfg-ko-third">
+                            <span>Spiel um Platz 3 (ab 4 Teams)</span>
+                        </label>
+                        <label class="checkbox-item" id="wrap-ko-semi">
+                            <input type="checkbox" id="cfg-ko-semi">
+                            <span>Halbfinale (ab 4 Teams)</span>
+                        </label>
+                        <label class="checkbox-item" id="wrap-ko-quarter">
+                            <input type="checkbox" id="cfg-ko-quarter">
+                            <span>Viertelfinale (ab 8 Teams)</span>
+                        </label>
+                        <label class="checkbox-item" id="wrap-ko-round16">
+                            <input type="checkbox" id="cfg-ko-round16">
+                            <span>Achtelfinale (ab 16 Teams)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Wertung &amp; Punktgleichheit</h3>
+                    <div class="settings-grid-3">
+                        <div class="setting-field">
+                            <label for="cfg-pts-win">Sieg (Pkt.)</label>
+                            <input type="number" id="cfg-pts-win" min="0">
+                        </div>
+                        <div class="setting-field">
+                            <label for="cfg-pts-draw">Remis (Pkt.)</label>
+                            <input type="number" id="cfg-pts-draw" min="0">
+                        </div>
+                        <div class="setting-field">
+                            <label for="cfg-pts-loss">Niederlage (Pkt.)</label>
+                            <input type="number" id="cfg-pts-loss" min="0">
+                        </div>
+                    </div>
+                    <div class="setting-field full-width" style="margin-top: 10px;">
+                        <label for="cfg-tiebreaker">Bei gleichem Punktestand</label>
+                        <select class="cfgTierbreaker" id="cfg-tiebreaker">
+                            <option value="direct_first">1. Direktvergleich  2. Tordifferenz 
+                                3. Tore</option>
+                            <option value="diff_first">1. Tordifferenz  2. Tore  3.
+                                Direktvergleich</option>
+                        </select>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="saveSettingsBtn" class="btn-save-settings">Übernehmen</button>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <header>
-            <h1>Hallenturnier</h1>
-            <p>03.01.2027 &nbsp;|&nbsp; 16:30 – 19:30 Uhr</p>
+            <h1 id="turnierName">Hallenturnier</h1>
+            <p id="turnierHeaderInfo">03.01.2027 &nbsp;|&nbsp; 16:30 - 19:30 Uhr</p>
         </header>
         <div class="pscTitleContainer">
             <div class="pscLogoBox">
@@ -38,42 +167,23 @@
             </div>
             <img src="./assets/icons/psc_trainer_icon.png" alt="">
         </div>
-        <!-- Teamnamen bearbeiten -->
         <section class="teams-panel">
             <div class="panel-title">
                 <span>Teilnehmende Teams</span>
-                <button type="button" class="btn-reset" id="reset-btn">Ergebnisse zurücksetzen</button>
-            </div>
-            <div class="team-inputs">
-                <div>
-                    <div class="team-input-group">
-                        <label for="team-0">Team A</label>
-                        <input type="text" id="team-0" data-index="0" value="Team A">
-                    </div>
-                    <div class="team-input-group">
-                        <label for="team-1">Team B</label>
-                        <input type="text" id="team-1" data-index="1" value="Team B">
-                    </div>
-                </div>
-                <div>
-                    <div class="team-input-group">
-                        <label for="team-2">Team C</label>
-                        <input type="text" id="team-2" data-index="2" value="Team C">
-                    </div>
-                    <div class="team-input-group">
-                        <label for="team-3">Team D</label>
-                        <input type="text" id="team-3" data-index="3" value="Team D">
-                    </div>
+                <div class="panel-actions">
+                    <button type="button" class="btn-settings" id="openSettingsBtn"
+                        title="Turnier-Einstellungen">⚙️</button>
+                    <button type="button" class="btn-reset" id="reset-btn">Ergebnisse zurücksetzen</button>
                 </div>
             </div>
+            <div class="team-inputs" id="team-inputs-container"></div>
         </section>
 
         <div class="main-grid">
-            <!-- Linke Spalte: Zeitplan -->
             <section class="card">
                 <div class="section-heading">
                     <img src="./assets/icons/ball_icon.png" alt="Ball Icon">
-                    <p>Vorrunde</p> <span class="sub">15 Min. Spielzeit · 3 Min. Pause</span>
+                    <p>Vorrunde</p> <span class="sub" id="vorrunde-sub">15 Min. Spielzeit · 3 Min. Pause</span>
                 </div>
 
                 <div class="schedule-list" id="schedule-container"></div>
@@ -85,11 +195,13 @@
                 <div class="schedule-list" id="finals-container"></div>
             </section>
 
-            <!-- Rechte Spalte: Live-Tabelle -->
             <section class="card">
-                <div class="section-heading">
-                    <img src="./assets/icons/ranking_icon.png" alt="Ranking Icon">
-                    <p>Live-Tabelle</p>
+                <div class="section-heading" style="justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <img src="./assets/icons/ranking_icon.png" alt="Ranking Icon">
+                        <p>Live-Tabelle</p>
+                    </div>
+                    <select id="group-select" class="group-select" style="display: none;"></select>
                 </div>
                 <table>
                     <thead>
@@ -104,12 +216,7 @@
                     </thead>
                     <tbody id="standings-body"></tbody>
                 </table>
-                <div class="legend">
-                    • Platz 1 &amp; 2 ziehen ins <strong>Finale (18:53 Uhr)</strong> ein.<br>
-                    • Platz 3 &amp; 4 spielen um <strong>Platz 3 (18:35 Uhr)</strong>.<br>
-                    • Wertung: Sieg = 3 Pkt. / Remis = 1 Pkt. <br>
-                    • Gleicher Punktestand = Direktvergleich.
-                </div>
+                <div class="legend" id="table-legend"></div>
             </section>
         </div>
     </div>
